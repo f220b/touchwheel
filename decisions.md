@@ -356,6 +356,18 @@ costs. Append new entries at the end of their section; don't rewrite old ones. O
   jobs run the app's real code. Fixtures are generated deterministically. Cold start is measured to
   `isFinishedLaunching`, because on macOS 27 the menu-bar item isn't a window owned by the app.
 
+### D48. Dropped the Windows port (2026-11-30)
+- **Why:** the user's decision: Touch Wheel is macOS-only. At that point the port had never been launched on a real
+  Windows machine (open items below) and could only be compiled in CI, so nothing working was lost.
+- **Removed:** `Sources/TouchWheelWin/`, `Sources/TouchWheelWinApp/`, `Tests/TouchWheelWinTests/`,
+  `.github/workflows/windows.yml` (and the now-empty `.github/`); the Windows targets, `#if os(Windows)` branch and
+  `ole32` link from `Package.swift`; the Windows sections of README.md and bench/results.md; Windows comments in
+  the core. `sameFolder` (added only for the Windows trailing-slash bug) is gone; `transfer` is back to comparing
+  standardized URLs, as before that fix. The macOS same-folder Move test still passes.
+- **Kept:** `TouchWheelCore` stays a separate target with its own tests; it is not merged back into
+  `TouchWheelKit`. D41–D44 stay as the record of what was built.
+- **Cost:** restarting the port means restoring it from git history (commits `cd0455d`..`39be583`).
+
 ## Open items
 - Not yet tested with a real drag: every Command-wheel tool window (Compress, Metadata Save/Remove All, Edit,
   Annotate, Add BG, Crop, Redact incl. Faces/Text, and all six video windows); the AirDrop sheet; dragging a file back out of Float. Windows were checked by offscreen
@@ -365,19 +377,19 @@ costs. Append new entries at the end of their section; don't rewrite old ones. O
   `Foo 2.app`.
 - Face detection has no automated test (no face image without using someone's photo); text detection has one.
 - The project isn't a git repository yet, so diagrams can't link to pinned source lines.
-- **Windows builds and tests in CI but has never been launched** (run 46477688248: build, 17 tests, offline check,
+- **Closed (2026-11-30, D48: Windows port dropped):** **Windows builds and tests in CI but has never been launched** (run 46477688248: build, 17 tests, offline check,
   packaging pass). CI found and fixed: two un-imported C macros, the HDROP pointer type, a missing `ole32` link, and a
   core bug where Move into the file's own folder renamed it on Windows (URL trailing slash; now `sameFolder`).
   Tray, detection, the wheel, drops and every action are unverified until run on a real Windows 10/11 machine.
-- Windows package is 59.5 MB unpacked (25 MB zipped); 36 MB is ICU data for Foundation. Copying only the DLLs the exe
+- **Closed (2026-11-30, D48: Windows port dropped):** Windows package is 59.5 MB unpacked (25 MB zipped); 36 MB is ICU data for Foundation. Copying only the DLLs the exe
   actually loads (likely dropping FoundationNetworking/XML, RegexBuilder, Distributed…) needs a run on Windows to check.
-- **Windows slice 1 covers:** tray icon, Launch at Login (HKCU Run key), drag + modifier detection, the wheel, Copy
+- **Closed (2026-11-30, D48: Windows port dropped):** **Windows slice 1 covers:** tray icon, Launch at Login (HKCU Run key), drag + modifier detection, the wheel, Copy
   Path, Terminal (Windows Terminal, else cmd), Recycle Bin, Copy, Move, balloon notifications. Dropping on any
   other wedge says "Not built on Windows yet".
-- **Windows, not built yet (next slices):** image conversion via WIC (then the Convert wheel offers image formats);
+- **Closed (2026-11-30, D48: Windows port dropped):** **Windows, not built yet (next slices):** image conversion via WIC (then the Convert wheel offers image formats);
   video/audio via FFmpeg; PDF render via `Windows.Data.Pdf`; every Command-wheel tool window; Float; the progress
   card (balloons stand in); Nearby Share for the AirDrop wedge (swift-winrt).
-- **Windows gaps with no equivalent:** AirDrop to Apple devices (Nearby Share is Windows-only); DOCX/ODT/HTML document
+- **Closed (2026-11-30, D48: Windows port dropped):** **Windows gaps with no equivalent:** AirDrop to Apple devices (Nearby Share is Windows-only); DOCX/ODT/HTML document
   conversion (no built-in reader/writer); PDF → TXT and PDF metadata editing (no PDFium); HEIC/AVIF output only where
   the Store HEVC/AV1 extensions are installed; no blur and no rounded wedge corners on the wheel; the wheel can't
   appear over exclusive-fullscreen games.

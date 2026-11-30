@@ -1,15 +1,13 @@
 # Touch Wheel
 
-Menu-bar app for macOS (14+), with a Windows 10/11 port in progress. While you drag a file, hold a modifier and
-a radial wheel appears under the cursor; drop the file on a wedge to run that action.
+Menu-bar app for macOS (14+). While you drag a file, hold a modifier and a radial wheel appears under the cursor;
+drop the file on a wedge to run that action.
 
-| macOS   | Windows | Wheel           |
-|---------|---------|-----------------|
-| Shift   | Shift   | Convert formats |
-| Command | Ctrl    | File tools      |
-| Control | Alt     | File actions    |
-
-On Windows only the File actions wheel works so far (Copy, Move, Copy Path, Terminal, Delete); see **Windows** below.
+| Modifier | Wheel           |
+|----------|-----------------|
+| Shift    | Convert formats |
+| Command  | File tools      |
+| Control  | File actions    |
 
 Drop on the centre, outside the ring, or let go of the modifier first to cancel.
 
@@ -79,7 +77,7 @@ Metadata. MKV isn't readable by AVFoundation, so it gets nothing. PDF annotation
 | Terminal | Opens Terminal at the file's folder (or at the folder itself) |
 | Delete | Moves to the Trash (undo with Put Back in the Trash). No confirmation, same as Finder |
 
-## Build (macOS)
+## Build
 
 ```sh
 swift build && swift test
@@ -88,34 +86,8 @@ scripts/check-offline.sh    # fails on any networking code or framework
 bench/bench.sh              # cold start, idle CPU, RSS, 3 fixed jobs (bench/results.md)
 ```
 
-Code layout: `TouchWheelCore` is the platform-free logic both apps share (wheel contents, hit test, `name 2.ext`
-naming, temp-folder-then-move, Copy/Move); `TouchWheelKit` + `TouchWheel` are the macOS app; `TouchWheelWin` +
-`TouchWheelWinApp` are the Windows app. `swift test` on macOS also runs the Windows adapter's pure rules.
-
-## Windows
-
-Status: **slice 1, builds and passes its tests in CI, never launched.** The Mac can't cross-compile Swift for Windows,
-so the build runs in GitHub Actions (`.github/workflows/windows.yml`) on every push. The app's behaviour on Windows
-is unverified until someone runs it on a real Windows 10/11 machine.
-
-Built so far: tray icon (right-click: Launch at Login, Quit), drag + modifier detection, the wheel overlay, and the
-File actions Copy Path, Terminal (Windows Terminal, else cmd), Delete (Recycle Bin, undoable), Copy and Move (same
-never-overwrite rule as macOS). Other wedges show "Not built on Windows yet". Results appear as tray notifications.
-Known gaps and the plan for the rest are in `decisions.md` (D41–D44, open items).
-
-Build and test on Windows 10/11 x64:
-
-1. Install Swift 6.2 for Windows (swift.org/install/windows), which brings the Visual Studio build tools it needs.
-2. In a Developer PowerShell:
-   ```powershell
-   swift build -c release
-   swift test
-   .build\release\TouchWheelWinApp.exe
-   ```
-3. Or take the `TouchWheel-windows-x64` artifact from the CI run: `TouchWheel.exe` plus the Swift runtime DLLs it
-   needs, in one folder.
-
-Windows permissions: none. The mouse hook and the HKCU Run key (Launch at Login) need no admin rights.
+Code layout: `TouchWheelCore` is the platform-free logic (wheel contents, hit test, `name 2.ext` naming,
+temp-folder-then-move, Copy/Move); `TouchWheelKit` + `TouchWheel` are the app.
 
 Command Line Tools only (no Xcode) works; `Package.swift` loads the Swift Testing macro plugin
 explicitly because `swift test` on CLT doesn't find it otherwise. CLT also doesn't ship SwiftUI's macro

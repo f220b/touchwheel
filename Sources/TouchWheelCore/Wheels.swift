@@ -7,7 +7,6 @@ public enum Wheel: Sendable, CaseIterable {
     case actions   // Control
 
     /// The wheel for the held modifiers; Shift wins, then Command, then Control (decisions.md D5).
-    /// Windows passes Ctrl as `command` and Alt as `control`.
     public static func held(shift: Bool, command: Bool, control: Bool) -> Wheel? {
         shift ? .convert : command ? .tools : control ? .actions : nil
     }
