@@ -37,11 +37,23 @@ package func place(_ item: URL, in dir: URL, name: String, ext: String, copy: Bo
     throw ConvertError.failed("Couldn't find a free file name in \(dir.path)")
 }
 
+/// Compares paths, not URLs: Windows Foundation gives `deletingLastPathComponent()` a trailing slash that a
+/// plain folder URL lacks, so URL equality said "different" and Move renamed the file inside its own folder.
+/// ponytail: case-sensitive; on Windows "c:\x" vs "C:\x" renames to `name 2` instead of a no-op (nothing lost).
+func sameFolder(_ a: URL, _ b: URL) -> Bool {
+    func key(_ u: URL) -> String {
+        var p = u.standardizedFileURL.path
+        while p.count > 1, p.hasSuffix("/") || p.hasSuffix("\\") { p.removeLast() }
+        return p
+    }
+    return key(a) == key(b)
+}
+
 /// Copy or Move from the Control wheel: same naming rules as conversions, so nothing is overwritten.
 /// Returns the new location; moving into the folder it is already in does nothing.
 @concurrent
 public func transfer(_ item: URL, to dir: URL, move: Bool) async throws -> URL {
-    if move, item.deletingLastPathComponent().standardizedFileURL == dir.standardizedFileURL { return item }
+    if move, sameFolder(item.deletingLastPathComponent(), dir) { return item }
     let isFolder = (try? item.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
     let name = isFolder ? item.lastPathComponent : item.deletingPathExtension().lastPathComponent
     return try place(item, in: dir, name: name, ext: isFolder ? "" : item.pathExtension, copy: !move)

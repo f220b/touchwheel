@@ -127,6 +127,12 @@ private func tempDir() throws -> URL {
     #expect(try await transfer(folder, to: dest, move: false).lastPathComponent == "My.Stuff 2")
 }
 
+@Test func `same folder ignores a trailing slash`() {
+    let dir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("tw-same")
+    #expect(sameFolder(dir.appendingPathComponent("a.png").deletingLastPathComponent(), dir))
+    #expect(!sameFolder(dir, dir.appendingPathComponent("sub")))
+}
+
 @Test func `aspect presets fit inside the image`() {
     #expect(Tools.largestRect(aspect: 1, in: CGSize(width: 200, height: 100)) == CGRect(x: 0.25, y: 0, width: 0.5, height: 1))
     #expect(Tools.largestRect(aspect: 4, in: CGSize(width: 200, height: 100)) == CGRect(x: 0, y: 0.25, width: 1, height: 0.5))
