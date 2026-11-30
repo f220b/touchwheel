@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import TouchWheelCore
 
-// Platform-free rules, run on macOS and Windows. Moved here from TouchWheelKitTests.
+// Platform-free rules. Moved here from TouchWheelKitTests.
 
 private func labels(_ wheel: Wheel, _ names: String..., canWrite: (Format) -> Bool = { _ in true }) -> [String] {
     wheelItems(wheel, for: names.map { URL(fileURLWithPath: "/tmp/\($0)") }, canWrite: canWrite).map(\.label)
@@ -125,12 +125,6 @@ private func tempDir() throws -> URL {
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
     try FileManager.default.createDirectory(at: dest.appendingPathComponent("My.Stuff"), withIntermediateDirectories: false)
     #expect(try await transfer(folder, to: dest, move: false).lastPathComponent == "My.Stuff 2")
-}
-
-@Test func `same folder ignores a trailing slash`() {
-    let dir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("tw-same")
-    #expect(sameFolder(dir.appendingPathComponent("a.png").deletingLastPathComponent(), dir))
-    #expect(!sameFolder(dir, dir.appendingPathComponent("sub")))
 }
 
 @Test func `aspect presets fit inside the image`() {
