@@ -8,7 +8,7 @@ let testingMacros = "/Library/Developer/CommandLineTools/usr/lib/swift/host/plug
 let testSettings: [SwiftSetting] = FileManager.default.fileExists(atPath: testingMacros)
     ? [.unsafeFlags(["-load-plugin-library", testingMacros])] : []
 
-var targets: [Target] = [
+let package = Package(name: "TouchWheel", platforms: [.macOS(.v14)], targets: [
     // Platform-free logic: wheel contents, geometry, output naming, never-overwrite placement,
     // temp-folder-then-move. Foundation only.
     .target(name: "TouchWheelCore"),
@@ -30,6 +30,4 @@ var targets: [Target] = [
         swiftSettings: [.defaultIsolation(MainActor.self)]
     ),
     .testTarget(name: "TouchWheelKitTests", dependencies: ["TouchWheelKit"], swiftSettings: testSettings),
-]
-
-let package = Package(name: "TouchWheel", platforms: [.macOS(.v14)], targets: targets)
+])

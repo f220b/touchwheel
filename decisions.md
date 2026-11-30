@@ -377,23 +377,8 @@ costs. Append new entries at the end of their section; don't rewrite old ones. O
   `Foo 2.app`.
 - Face detection has no automated test (no face image without using someone's photo); text detection has one.
 - The project isn't a git repository yet, so diagrams can't link to pinned source lines.
-- **Closed (2026-11-30, D48: Windows port dropped):** **Windows builds and tests in CI but has never been launched** (run 46477688248: build, 17 tests, offline check,
-  packaging pass). CI found and fixed: two un-imported C macros, the HDROP pointer type, a missing `ole32` link, and a
-  core bug where Move into the file's own folder renamed it on Windows (URL trailing slash; now `sameFolder`).
-  Tray, detection, the wheel, drops and every action are unverified until run on a real Windows 10/11 machine.
-- **Closed (2026-11-30, D48: Windows port dropped):** Windows package is 59.5 MB unpacked (25 MB zipped); 36 MB is ICU data for Foundation. Copying only the DLLs the exe
-  actually loads (likely dropping FoundationNetworking/XML, RegexBuilder, Distributed…) needs a run on Windows to check.
-- **Closed (2026-11-30, D48: Windows port dropped):** **Windows slice 1 covers:** tray icon, Launch at Login (HKCU Run key), drag + modifier detection, the wheel, Copy
-  Path, Terminal (Windows Terminal, else cmd), Recycle Bin, Copy, Move, balloon notifications. Dropping on any
-  other wedge says "Not built on Windows yet".
-- **Closed (2026-11-30, D48: Windows port dropped):** **Windows, not built yet (next slices):** image conversion via WIC (then the Convert wheel offers image formats);
-  video/audio via FFmpeg; PDF render via `Windows.Data.Pdf`; every Command-wheel tool window; Float; the progress
-  card (balloons stand in); Nearby Share for the AirDrop wedge (swift-winrt).
-- **Closed (2026-11-30, D48: Windows port dropped):** **Windows gaps with no equivalent:** AirDrop to Apple devices (Nearby Share is Windows-only); DOCX/ODT/HTML document
-  conversion (no built-in reader/writer); PDF → TXT and PDF metadata editing (no PDFium); HEIC/AVIF output only where
-  the Store HEVC/AV1 extensions are installed; no blur and no rounded wedge corners on the wheel; the wheel can't
-  appear over exclusive-fullscreen games.
+- Windows open items closed by D48; their text is in git history at `0b32313`.
 - **Wheel latency** on macOS: 31.9 ms before D45, 27.5 ms after (medians of 30 each, 2026-11-30). An earlier 10-sample
-  pair showed the opposite sign (25.3 → 29.1), so the difference is noise; no regression. Windows latency is unmeasured.
+  pair showed the opposite sign (25.3 → 29.1), so the difference is noise; no regression.
 - The mouse-down monitor (D45) worked with a real Finder drag on 2026-11-30 (the app log shows `drag started`).
 
