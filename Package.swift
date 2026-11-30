@@ -16,7 +16,8 @@ var targets: [Target] = [
     .testTarget(name: "TouchWheelCoreTests", dependencies: ["TouchWheelCore"], swiftSettings: testSettings),
     // Windows front end (Win32/OLE via the toolchain's WinSDK module). Its Win32 files are `#if os(Windows)`.
     // Swift 5 mode: Win32 callbacks are C function pointers over global UI-thread state.
-    .target(name: "TouchWheelWin", dependencies: ["TouchWheelCore"], swiftSettings: [.swiftLanguageMode(.v5)]),
+    .target(name: "TouchWheelWin", dependencies: ["TouchWheelCore"], swiftSettings: [.swiftLanguageMode(.v5)],
+            linkerSettings: [.linkedLibrary("ole32", .when(platforms: [.windows]))]),   // RegisterDragDrop
     .testTarget(name: "TouchWheelWinTests", dependencies: ["TouchWheelWin"], swiftSettings: testSettings),
 ]
 
