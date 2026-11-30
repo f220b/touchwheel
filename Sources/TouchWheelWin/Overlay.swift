@@ -281,12 +281,12 @@ func canWrite(_ format: Format) -> Bool { format.kind != .image }
 enum DropTarget {
     static let vtbl = IDropTargetVtbl(
         QueryInterface: { this, riid, out in
-            guard let riid, let out else { return E_POINTER }
+            guard let riid, let out else { return HRESULT(bitPattern: 0x8000_4003) }   // E_POINTER (a C cast macro, not imported)
             var unknown = IID_IUnknown, target = IID_IDropTarget
             let size = MemoryLayout<IID>.size   // IsEqualGUID is a C macro, so compare bytes
             if memcmp(riid, &unknown, size) == 0 || memcmp(riid, &target, size) == 0 { out.pointee = UnsafeMutableRawPointer(this); return S_OK }
             out.pointee = nil
-            return E_NOINTERFACE
+            return HRESULT(bitPattern: 0x8000_4002)   // E_NOINTERFACE
         },
         AddRef: { _ in 1 },
         Release: { _ in 1 },
@@ -325,9 +325,9 @@ enum DropTarget {
         var medium = STGMEDIUM()
         guard data.pointee.lpVtbl.pointee.GetData?(data, &format, &medium) == S_OK else { return [] }
         defer { ReleaseStgMedium(&medium) }
-        let drop = OpaquePointer(medium.hGlobal)
+        let drop = medium.hGlobal?.assumingMemoryBound(to: HDROP__.self)
         let count = DragQueryFileW(drop, 0xFFFF_FFFF, nil, 0)
-        return (0..<count).map { i in
+        return (0..<count).map { (i: UINT) -> String in
             var buf = [WCHAR](repeating: 0, count: Int(DragQueryFileW(drop, i, nil, 0)) + 1)
             DragQueryFileW(drop, i, &buf, UINT(buf.count))
             return String(decoding: buf.prefix { $0 != 0 }, as: UTF16.self)
