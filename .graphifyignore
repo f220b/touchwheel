@@ -1,0 +1,5 @@
+# third-party codec source and build output: not part of the app structure
+Vendor/
+build/
+.build/
+graphify-out/
