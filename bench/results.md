@@ -29,4 +29,12 @@ No metric regressed by more than 5 %.
 
 ## Windows
 
-No Windows numbers: the Windows build has not run yet (see decisions.md, open items).
+Built and tested in CI only (GitHub Actions `windows-latest`, Swift 6.2, run 46477688248, 2026-11-30): build,
+17 tests (shared core + Windows adapter rules), offline check and packaging pass. The app itself has **not been
+launched**: no runtime numbers (cold start, idle CPU, latency, jobs) exist for Windows.
+
+| Artifact | Size |
+|---|---|
+| `TouchWheel.exe` | 447 KB |
+| exe + Swift runtime DLLs (unpacked) | 59.5 MB, of which `_FoundationICU.dll` is 35.9 MB |
+| CI artifact `TouchWheel-windows-x64` (zipped) | 25.1 MB |

@@ -94,9 +94,9 @@ naming, temp-folder-then-move, Copy/Move); `TouchWheelKit` + `TouchWheel` are th
 
 ## Windows
 
-Status: **slice 1, not yet compiled or run.** The Mac can't cross-compile Swift for Windows, so the build runs in
-GitHub Actions (`.github/workflows/windows.yml`) once this folder is pushed to GitHub. Until a run succeeds, treat
-everything Windows-related here as unverified.
+Status: **slice 1, builds and passes its tests in CI, never launched.** The Mac can't cross-compile Swift for Windows,
+so the build runs in GitHub Actions (`.github/workflows/windows.yml`) on every push. The app's behaviour on Windows
+is unverified until someone runs it on a real Windows 10/11 machine.
 
 Built so far: tray icon (right-click: Launch at Login, Quit), drag + modifier detection, the wheel overlay, and the
 File actions Copy Path, Terminal (Windows Terminal, else cmd), Delete (Recycle Bin, undoable), Copy and Move (same

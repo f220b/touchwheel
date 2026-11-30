@@ -365,8 +365,12 @@ costs. Append new entries at the end of their section; don't rewrite old ones. O
   `Foo 2.app`.
 - Face detection has no automated test (no face image without using someone's photo); text detection has one.
 - The project isn't a git repository yet, so diagrams can't link to pinned source lines.
-- **Windows: nothing has been compiled or run.** All Windows code (`Sources/TouchWheelWin`, `TouchWheelWinApp`) and the
-  CI workflow are unexecuted until the repository is pushed to GitHub. Its pure rules run in `swift test` on macOS.
+- **Windows builds and tests in CI but has never been launched** (run 46477688248: build, 17 tests, offline check,
+  packaging pass). CI found and fixed: two un-imported C macros, the HDROP pointer type, a missing `ole32` link, and a
+  core bug where Move into the file's own folder renamed it on Windows (URL trailing slash; now `sameFolder`).
+  Tray, detection, the wheel, drops and every action are unverified until run on a real Windows 10/11 machine.
+- Windows package is 59.5 MB unpacked (25 MB zipped); 36 MB is ICU data for Foundation. Copying only the DLLs the exe
+  actually loads (likely dropping FoundationNetworking/XML, RegexBuilder, Distributed…) needs a run on Windows to check.
 - **Windows slice 1 covers:** tray icon, Launch at Login (HKCU Run key), drag + modifier detection, the wheel, Copy
   Path, Terminal (Windows Terminal, else cmd), Recycle Bin, Copy, Move, balloon notifications. Dropping on any
   other wedge says "Not built on Windows yet".
